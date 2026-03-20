@@ -1,0 +1,80 @@
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web_terminal"
+dynamic = ["version"]
+description = "A Python library for web_terminal"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "web_terminal", email = "07jiangbin@gmail.com"},
+]
+keywords = ["python", "web_terminal"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.6"
+dependencies = [
+    "requests",
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+dev = [
+    "twine",
+    "pip-tools",
+    "build",
+    "pytest>=6.0",
+    "pytest-cov>=2.0",
+    "black>=22.0",
+    "flake8>=4.0",
+    "mypy>=0.900",
+]
+desktop = [
+    "pywebview>=5.0",
+]
+
+[project.urls]
+Homepage = "https://git.xmov.ai/jiangbin/web_terminal"
+Repository = "https://git.xmov.ai/jiangbin/web_terminal"
+Issues = "https://git.xmov.ai/jiangbin/web_terminal"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["web_terminal*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.setuptools.dynamic]
+version = {attr = "web_terminal.__version__"}
+    
